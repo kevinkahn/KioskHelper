@@ -107,6 +107,7 @@ def start_browser(burl, kiosknm, haip):
         "--disable-smooth-scrolling",
         "--no-default-browser-check",
         "--noerrdialogs",
+        "--disk-cache-size=1",  # prevent chromium from using disk cache ref: slide show not starting
         "--disable-infobars",
         "--gpu-no-context-lost",
         "--disable-gpu-vsync=false",
