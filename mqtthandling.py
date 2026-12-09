@@ -153,6 +153,7 @@ class mqtt_handler:
                 client.loop_forever()
             except Exception as e:
                 log.item(f"MQTT Error {e}")
+            log.item(f"MQTT Loop Exit")
 
 
 mq: mqtt_handler
