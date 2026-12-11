@@ -111,6 +111,7 @@ def start_browser(burl, kiosknm, haip):
         "--disable-infobars",
         "--gpu-no-context-lost",
         "--disable-gpu-vsync=false",
+        "--remote-debugging-port=9222",
         "--password-store=basic",
         "--user-data-dir=/home/pi/.config/chromium-kioskscreen"] +
         extrachromeflags + [f"{url}?BrowserID={kiosknm}"] )

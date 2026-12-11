@@ -6,6 +6,8 @@ import parameters as p
 import subprocess
 import time
 import json
+import requests
+import websocket
 
 
 class mqtt_handler:
@@ -79,6 +81,20 @@ class mqtt_handler:
                 elif value[0] == 'clearmaintenance':
                     log.item(f"[clearmaintenance] Clear maintenance flag")
                     p.inmaintpages = False
+                elif value[0] == 'reload':
+                    log.item(f"[reload] Reload kiosk")
+                    # 1. Get the WebSocket URL of the active kiosk tab
+                    tabs = requests.get("http://localhost:9222/json").json()
+                    ws_url = tabs[0]["webSocketDebuggerUrl"]
+
+                    # 2. Connect and send the hard reload command
+                    ws = websocket.create_connection(ws_url)
+                    ws.send(json.dumps({
+                        "id": 1,
+                        "method": "Page.reload",
+                        "params": {"ignoreCache": True}
+                    }))
+                    ws.close()
                 else:
                     log.item(f"[on_message] Unknown MQTT command: {topic}:  {value}")
             elif topic == self.STATE_TOPIC:
